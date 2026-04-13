@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESJA N°13 | Legado Ferroviario y Futuro Educativo</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bordo-logo: #8a1d1d;
+            --bordo-oscuro: #5a0d0d;
+            --dorado: #d4af37;
+            --blanco: #ffffff;
+            --gris-fondo: #f8f9fa;
+            --texto: #2d3748;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            color: var(--texto); 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .navbar {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000; padding: 10px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo-link { display: flex; align-items: center; text-decoration: none; }
+        .nav-logo { height: 50px; margin-right: 12px; border-radius: 50%; border: 2px solid var(--bordo-logo); }
+        .logo-text { color: var(--bordo-logo); font-weight: 800; font-size: 1.3rem; letter-spacing: -1px; }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--texto); font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--bordo-logo); }
+
+        .btn {
+            padding: 14px 28px; border-radius: 8px; text-decoration: none;
+            font-weight: 700; display: inline-block; transition: 0.3s;
+            cursor: pointer; border: none; font-size: 1rem; text-align: center;
+        }
+        .btn-primary { background: var(--bordo-logo); color: white; box-shadow: 0 4px 15px rgba(138, 29, 29, 0.3); }
+        .btn-primary:hover { background: var(--bordo-oscuro); transform: translateY(-3px); }
+        .btn-outline { border: 2px solid var(--dorado); color: var(--dorado); margin-left: 10px; }
+        .btn-outline:hover { background: var(--dorado); color: white; }
+
+        .hero {
+            height: 100vh; min-height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?q=80&w=2000');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; color: white;
+        }
+
+        .badge-history {
+            border-left: 4px solid var(--dorado); padding-left: 15px;
+            text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;
+            margin-bottom: 20px; display: block; font-weight: 600;
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; margin-bottom: 20px; }
+        .text-highlight { color: var(--dorado); }
+
+        .section { padding: 80px 0; }
+        .bg-light { background: var(--gris-fondo); }
+        .history-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .section-title { font-family: 'Cinzel', serif; color: var(--bordo-logo); margin-bottom: 20px; font-size: 2rem; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--dorado); margin-top: 10px; }
+
+        .img-large { width: 100%; max-width: 450px; border-radius: 15px; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.15)); }
+
+        .bg-bordo { background: var(--bordo-logo); color: white; text-align: center; }
+        .offer-card { background: rgba(255,255,255,0.1); padding: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+
+        .galeria {
+            padding: 20px 0;
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        .galeria::-webkit-scrollbar { display: none; }
+        .galeria img {
+            width: 300px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            flex-shrink: 0;
+            border: 4px solid white; 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+            transition: all 0.4s ease;
+        }
+
+        .footer { background: #1a1a1a; color: white; padding: 60px 0 30px; }
+        .footer-grid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .footer-logo { height: 120px; margin-bottom: 15px; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 0.85rem; opacity: 0.8; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .history-grid { grid-template-columns: 1fr; text-align: center; }
+            .fb-container { width: 100%; overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <nav class="navbar">
+        <div class="nav-container container">
+            <a href="#" class="logo-link">
+                <img src="logo.png" alt="Logo ESJA 13" class="nav-logo">
+                <div class="logo-text">ESJA <span>N°13</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#oferta">Orientación</a></li>
+                <li><a href="#novedades">Novedades</a></li> 
+                <li><a href="#Comunidad">Comunidad</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container hero-content" data-aos="fade-up">
+            <span class="badge-history">Desde 1979 en Basavilbaso</span>
+            <h1>Forjada por ferroviarios,<br><span class="text-highlight">abierta para tu futuro.</span></h1>
+            <p>Nacimos del esfuerzo de trabajadores ferroviarios. Hoy somos la oportunidad para que jóvenes y adultos completen su camino educativo.</p>
+            <div style="margin-top: 30px;">
+                <a href="#oferta" class="btn btn-primary">Ver Orientación</a>
+                <a href="#historia" class="btn btn-outline">Nuestra Historia</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="historia" class="section bg-light">
+        <div class="container history-grid">
+            <div data-aos="fade-right">
+                <img src="logo.png" alt="Escudo Institucional" class="img-large">
+            </div>
+            <div data-aos="fade-left">
+                <h2 class="section-title">Una institución con trayectoria</h2>
+                <p>Nuestra historia comenzó en las vías. Los empleados ferroviarios fundaron esta escuela para obtener su título del secundario...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="novedades" class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Novedades Institucionales</h2>
+            <p style="margin-bottom: 30px;">Seguí nuestras últimas noticias directamente desde Facebook.</p>
+            
+            <div class="fb-container" style="background: white; padding: 20px; border-radius: 15px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <div class="fb-page" 
+                     data-href="https://www.facebook.com/esa13.cens64" 
+                     data-tabs="timeline" 
+                     data-width="500" 
+                     data-height="500" 
+                     data-small-header="false" 
+                     data-adapt-container-width="true" 
+                     data-hide-cover="false" 
+                     data-show-facepile="true">
+                    <blockquote cite="https://www.facebook.com/esa13.cens64" class="fb-xfbml-parse-ignore">
+                        <a href="https://www.facebook.com/esa13.cens64">Cargando Novedades...</a>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="oferta" class="section bg-bordo">
+        <div class="container">
+            <div class="offer-card" data-aos="zoom-in">
+                <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--dorado); margin-bottom: 20px;"></i>
+                <h2 style="font-family: 'Cinzel', serif; margin-bottom: 15px;">Bachillerato en Economía y Administración</h2>
+                <p>Brindamos herramientas contables y administrativas para tu futuro laboral.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="Comunidad" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Galería Histórica</h2>
+            <div class="galeria" id="galeriaAuto">
+                <img src="foto1.jpg" alt="ESJA1">
+                <img src="foto2.jpg" alt="ESJA2">
+                <img src="foto3.jpg" alt="ESJA3">
+                <img src="foto4.jpg" alt="ESJA4">
+                <img src="foto5.jpg" alt="ESJA5">
+                <img src="foto6.jpg" alt="ESJA6">
+                <img src="foto7.jpg" alt="ESJA7">
+				<img src="foto8.jpg" alt="ESJA8">
+				<img src="foto9.jpg" alt="ESJA9">
+				<img src="foto10.jpg" alt="ESJA10">
+				<img src="foto11.jpg" alt="ESJA11">
+				<img src="foto12.jpg" alt="ESJA12">
+				<img src="foto13.jpg" alt="ESJA13">
+				<img src="foto14.jpg" alt="ESJA14">
+				<img src="foto15.jpg" alt="ESJA15">
+				<img src="foto16.jpg" alt="ESJA16">
+				<img src="foto17.jpg" alt="ESJA17">
+				<img src="foto18.jpg" alt="ESJA18">
+				<img src="foto19.jpg" alt="ESJA19">
+				<img src="foto20.jpg" alt="ESJA20">
+				<img src="foto21.jpg" alt="ESJA21">
+				<img src="foto22.jpg" alt="ESJA22">
+				<img src="foto23.jpg" alt="ESJA23">
+				<img src="foto24.jpg" alt="ESJA24">
+				<img src="foto25.jpg" alt="ESJA25">
+				<img src="foto26.jpg" alt="ESJA26">
+				<img src="foto27.jpg" alt="ESJA27">
+				<img src="foto28.jpg" alt="ESJA28">
+				<img src="foto29.jpg" alt="ESJA29">
+				<img src="foto30.jpg" alt="ESJA30">
+				<img src="foto31.jpg" alt="ESJA31">
+				<img src="foto32.jpg" alt="ESJA32">
+				<img src="foto33.jpg" alt="ESJA33">
+				<img src="foto34.jpg" alt="ESJA34">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div style="flex: 1; text-align: center;">
+                <img src="logo.png" alt="Logo ESJA 13" class="footer-logo">
+                <p>"La educación transforma vidas."</p>
+            </div>
+            <div id="contacto" style="flex: 1; text-align: right;">
+                <h3 style="color: var(--dorado); margin-bottom: 15px;">Basavilbaso, Entre Ríos</h3>
+                <p><i class="fas fa-envelope"></i> esja13.ur@entrerios.edu.ar</p>
+                <p><i class="fas fa-phone"></i> 3445-470772</p>
+				<p><i class="fas fa-location-dot"></i> Dirección: Barón Hirsch 175</p>
+				
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2026 ESJA N°13 - Daniel Wallingre</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 1000, once: true });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+        });
+
+        const galeria = document.getElementById('galeriaAuto');
+        let isPaused = false;
+        if (galeria) {
+            setInterval(() => {
+                if (!isPaused) {
+                    const max = galeria.scrollWidth - galeria.clientWidth;
+                    if (galeria.scrollLeft >= max - 1) {
+                        galeria.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        galeria.scrollBy({ left: 320, behavior: 'smooth' });
+                    }
+                }
+            }, 3000);
+            galeria.addEventListener('pointerenter', () => isPaused = true);
+            galeria.addEventListener('pointerleave', () => isPaused = false);
+        }
+    </script>
+</body>
+</html>
